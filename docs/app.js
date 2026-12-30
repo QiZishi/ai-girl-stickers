@@ -18,8 +18,8 @@ let current = 0;
 
 for (const o of stickers) {
   o.code = String(o.id).padStart(3, '0');
-  o.png = `png/${o.code}.png?v=1`;
-  o.thumb = `thumb/${o.code}.webp?v=1`;
+  o.png = `png/${o.code}.png?v=2`;
+  o.thumb = `thumb/${o.code}.webp?v=2`;
   o.cast = o.people || [o.name];
   o.display = o.cast.join(' + ');
   o.title = `${o.code} ${o.label}`;

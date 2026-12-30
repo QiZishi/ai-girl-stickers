@@ -23,8 +23,8 @@ def offline_page(a):
     h=re.sub(r' *<script defer .*?</script>\n','',h)
     h=re.sub(r'<a id="pack".*?</a>',f'<a class="action" href="{url}">在线版</a>',h,flags=re.S)
     h=h.split('  <dialog id="studio"')[0]
-    h=h.replace('上方可直接下载整包或查看总览。','上方可以查看总览。').replace('overview.jpg?v=1024a','1024张总览.jpg')
-    for n in [22,641]:h=h.replace(f'thumb/{n:03}.webp'+('?v=1' if n==641 else ''),'聊天表情/'+a[n-1]['file'])
+    h=h.replace('上方可直接下载整包或查看总览。','上方可以查看总览。').replace('overview.jpg?v=1024b','1024张总览.jpg')
+    for n in [22,641]:h=h.replace(f'thumb/{n:03}.webp'+('?v=2' if n==641 else ''),'聊天表情/'+a[n-1]['file'])
     h=re.sub(r'<link rel="stylesheet" href="style\.css[^"]*">', lambda _: '<style>\n'+(site/'style.css').read_text()+'</style>',h)
     js=(site/'app.js').read_text()
     js=re.sub(r'  o\.(?:png|thumb|raw) = `.*?`;\n','',js)
