@@ -4,16 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfbff">
-  <title>AI 娘表情包 · 256 张免费下载</title>
-  <meta name="description" content="GPT、DeepSeek、Claude、Gemini、Qwen、Grok 等 8 位 AI 娘的 256 张聊天表情。搜台词、按场景选图，一键下载透明 PNG 或离线整包。">
-  <meta property="og:title" content="AI 娘表情包 · 256 张免费下载">
-  <meta property="og:description" content="从已读乱回到互相甩锅。22 张双人表情，还有像素、水墨、漫画和团子。">
-  <meta property="og:image" content="https://qizishi.github.io/ai-girl-stickers/preview.jpg?v=256">
+  <title>AI 娘表情包 · 1024 张免费下载</title>
+  <meta name="description" content="GPT、DeepSeek、Claude、Gemini、Qwen、Grok 等 9 位 AI 娘的 1024 张聊天表情。搜台词、按场景选图，一键下载透明 PNG 或离线整包。">
+  <meta property="og:title" content="AI 娘表情包 · 1024 张免费下载">
+  <meta property="og:description" content="从已读乱回到互相甩锅。9 位 AI 娘，478 张双人和三人互动，还能自己搭角色、改台词。">
+  <meta property="og:image" content="https://qizishi.github.io/ai-girl-stickers/preview.jpg?v=1024">
   <meta property="og:url" content="https://qizishi.github.io/ai-girl-stickers/">
   <link rel="icon" href="thumb/022.webp">
-  <link rel="stylesheet" href="style.css?v=256">
-  <script defer src="stickers.js?v=256"></script>
-  <script defer src="app.js?v=256"></script>
+  <link rel="stylesheet" href="style.css?v=1024">
+  <script defer src="stickers.js?v=1024"></script>
+  <script defer src="parts.js?v=1024"></script>
+  <script defer src="app.js?v=1024"></script>
+  <script defer src="studio.js?v=1024"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,22 +25,23 @@
   <header>
     <div class="wrap">
       <div class="top">
-        <h1>AI 娘表情包</h1><span class="badge">256 张</span>
+        <h1>AI 娘表情包</h1><span class="badge">1024 张</span>
         <label class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
           <input id="q" type="search" placeholder="搜台词、角色、编号或心情" aria-label="查找表情" autocomplete="off">
         </label>
+        <button id="create" class="action maker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 12-12a3 3 0 0 1 4 4L8 20l-5 1zM14 6l4 4M5 3v5M2.5 5.5h5M17 17v5m-2.5-2.5h5"/></svg>做表情</button>
         <button id="theme" class="icon" title="切换深浅背景" aria-label="切换深浅背景" aria-pressed="false">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
         </button>
-        <a id="pack" class="action" href="ai-girl-stickers.zip?v=256" download="AI娘表情包256.zip" title="全部 256 张 PNG 和离线选图页">
-          <svg><use href="#save-icon"/></svg>下载整包<small>85.8 MB</small>
+        <a id="pack" class="action" href="https://github.com/QiZishi/ai-girl-stickers/releases/download/v1024/AI-stickers-1024.zip" download="AI娘表情包1024.zip" title="全部 1024 张 PNG 和离线选图页，约 351 MB">
+          <svg><use href="#save-icon"/></svg>下载整包
         </a>
       </div>
       <nav id="cast" aria-label="按角色选择"></nav>
       <div class="bar">
         <nav id="scene" aria-label="按场景选择"></nav>
-        <div class="meta"><a href="overview.jpg?v=256" target="_blank" rel="noopener">看总览</a><span id="count" aria-live="polite"></span></div>
+        <div class="meta"><a href="overview.jpg?v=1024" target="_blank" rel="noopener">看总览</a><span id="count" aria-live="polite"></span></div>
       </div>
     </div>
   </header>
@@ -47,7 +50,20 @@
     <div class="tools">
       <select id="series" aria-label="按系列筛选">
         <option value="">全部系列</option>
-        <option value="new">新增 148 张</option>
+        <option value="new">新增 768 张</option>
+        <option value="whale">偏心小鲸鱼</option>
+        <option value="duet">橘子和鲸鱼</option>
+        <option value="热梗">热梗改编</option>
+        <option value="经典回放">经典回放</option>
+        <option value="solo">单人</option>
+        <option value="multi">多人互动</option>
+        <option value="trio">三人同框</option>
+        <option>群像</option>
+        <option>龙言龙语</option><option>鲸费告急</option><option>编程事故</option><option>猫猫反应</option>
+        <option>千问茶楼</option><option>弹幕嘴替</option><option>图书委员</option><option>月下长文</option><option>片场</option>
+        <option>龙猫拌嘴</option><option>上线前夜</option><option>深夜电台</option><option>论文互审</option><option>同事日常</option>
+        <option>群聊现场</option><option>奶茶局</option><option>互相拆台</option><option>海螺找鲸</option><option>图书馆夜班</option><option>反向安慰</option>
+        <option value="prev">原有 256 张</option>
         <option value="双人">双人接梗</option>
         <option>小剧场</option>
         <option>像素</option>
@@ -58,16 +74,21 @@
         <option value="old">首批 108 张</option>
       </select>
       <button data-series="new" aria-pressed="false">只看新增</button>
-      <button data-series="双人" aria-pressed="false">双人</button>
+      <button data-series="multi" aria-pressed="false">多人互动</button>
+      <button data-series="whale" aria-pressed="false" class="whale"><img width="24" height="24" src="thumb/641.webp" alt="">偏心小鲸鱼</button>
+      <button data-series="热梗" aria-pressed="false">热梗改编</button>
+      <button data-series="经典回放" aria-pressed="false">经典回放</button>
       <button id="draw" aria-label="随机抽一张" title="从当前结果里随机抽一张">
         <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-12 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1m8 0h.1m-4 4h.1m-4 4h.1m8 0h.1" stroke-width="2.8"/></g></svg>抽一张
       </button>
     </div>
+    <aside id="whalePack" hidden>偏心小鲸鱼 · 108 张互动表情 <a href="https://github.com/QiZishi/ai-girl-stickers/releases/download/v1024/Claude-DeepSeek-108.zip">下载专题包</a></aside>
     <div id="cards"></div>
+    <button id="more" class="action" hidden>加载更多</button>
     <div id="empty" hidden>没有找到匹配的表情。<br><button class="action" id="reset">清空筛选</button></div>
   </main>
   <footer>
-    <p>非官方同人二创 · 参考 <a href="https://fisharchive.cc/characters">蓝色大肥鱼档案馆</a> 的 Q 版立绘，重新绘制动作和表情并配文。</p>
+    <p>非官方同人二创 · 八位角色参考 <a href="https://fisharchive.cc/characters">蓝色大肥鱼档案馆</a> 的 Q 版立绘，MiniMax 参考 <a href="https://www.bilibili.com/video/BV1kK1aztE2u/">小中大老师</a> 与小海螺同人设定，重新绘制动作和表情并配文。</p>
     <p>鲸鱼娘原作 <a href="https://space.bilibili.com/4456176">上善无形</a>，DeepSeek 元素二次设计 <a href="https://space.bilibili.com/4168597">ZipZipPipe</a>。</p>
     <p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license">CC BY-NC-SA 4.0</a> · 署名、非商业性使用、相同方式共享 · <a href="https://github.com/QiZishi/ai-girl-stickers">出处与反馈</a></p>
   </footer>
@@ -81,10 +102,62 @@
       <button id="next" class="icon" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
     <div class="actions">
+      <button id="edit" class="action maker">改字 / 加角色</button>
       <a id="save" download class="action"><svg><use href="#save-icon"/></svg>下载 PNG</a>
       <button id="copy" class="action secondary"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg>复制图片</button>
     </div>
     <div class="detail"><a id="original" target="_blank" rel="noopener">打开原图</a><span id="status" role="status"></span></div>
+  </dialog>
+  <dialog id="studio" aria-labelledby="studioTitle">
+    <div class="studioTop">
+      <strong id="studioTitle">表情制作台</strong>
+      <button id="undo" title="撤销">撤销</button><button id="redo">重做</button>
+      <button id="finish" class="action">导出 PNG</button>
+      <button id="exit" class="icon" aria-label="退出编辑"><svg><use href="#x-icon"/></svg></button>
+    </div>
+    <div class="studioBody">
+      <div class="canvasSide">
+        <div class="board"><canvas width="512" height="512" id="canvas" aria-label="表情画布，可拖动角色和文字调整位置"></canvas></div>
+        <div class="toolsRow" id="layerActions">
+          <button id="mirror">翻转</button><button id="front">置顶</button><button id="back">置底</button><button id="duplicate">复制层</button><button id="remove">删除</button>
+        </div>
+        <div id="layers" aria-label="选择图层"></div>
+      </div>
+      <div class="controls">
+        <nav id="modes" aria-label="编辑工具">
+          <button data-mode="text">台词</button><button data-mode="role">角色</button>
+          <button data-mode="prop">配件</button><button data-mode="arrange">调整</button>
+        </nav>
+        <div class="pane" id="textPane">
+          <div class="pair"><label for="words">编辑台词</label><button id="addText">＋ 加一行字</button></div>
+          <textarea id="words" rows="2" maxlength="72" placeholder="输入台词，可手动换行"></textarea>
+          <div class="pair"><label for="font">字体</label><select id="font"><option value="round">圆体</option><option value="block">粗黑体</option><option value="song">宋体</option></select>
+            <label for="type">样式</label><select id="type"><option value="rim">描边</option><option value="bubble">对白框</option><option value="plain">纯文字</option></select>
+          </div>
+          <div class="pair"><label>字色 <input type="color" id="fill"></label><label>描边 <input type="color" id="stroke"></label><button id="noText">去掉文字</button></div>
+          <div class="colorBar" id="colors"></div>
+        </div>
+        <div class="pane" id="rolePane" hidden>
+          <div class="pair"><select id="which" aria-label="选择角色"></select><select id="kind" aria-label="素材种类"><option value="pose">动作与角度</option><option value="art">更多表情</option></select></div>
+          <div id="portraits" class="swatches"></div>
+        </div>
+        <div class="pane" id="propPane" hidden><div id="props" class="swatches"></div></div>
+        <div class="pane" id="arrangePane" hidden>
+          <div class="pair"><label for="bg">背景</label><select id="bg"><option value="">透明</option><option value="#ffffff">纯白</option><option value="#29243a">深紫</option><option value="#fff2ba">奶黄</option><option value="#ffdceb">樱粉</option><option value="#d8ecff">浅蓝</option></select></div>
+          <div class="pair"><button id="center">居中</button><button id="restore">还原初始画面</button><button id="blank">清空</button></div>
+        </div>
+        <div id="geometry">
+          <label>大小<input type="range" min="24" max="760" id="size"><output id="sizeVal"></output></label>
+          <label>旋转<input type="range" min="-180" max="180" id="angle"><output id="angleVal"></output></label>
+        </div>
+        <p id="hint" role="status">拖动画布里的图层来摆位置。点角色或配件即可添加。</p>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="exported" aria-label="保存成品">
+    <div class="heading"><strong>长按图片或下载保存</strong><button id="done" class="icon" aria-label="回到编辑"><svg><use href="#x-icon"/></svg></button></div>
+    <img id="result" width="512" height="512" alt="编辑后的表情">
+    <div class="actions"><a id="getResult" class="action" download="我的AI娘表情.png">下载 PNG</a><button id="resume" class="action secondary">继续编辑</button></div>
   </dialog>
 </body>
 </html>

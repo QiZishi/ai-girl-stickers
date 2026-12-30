@@ -9,7 +9,7 @@ const draw = byId('draw');
 const canCopy = location.protocol !== 'file:' && Boolean(window.ClipboardItem && navigator.clipboard?.write);
 const scenes = ['不限', '工作', '学习', '日常', '吐槽', '打气', '关心'];
 const people = ['全部', ...new Set(stickers.map(o => o.name))];
-const avatars = [0, 3, 22, 50, 68, 85, 92, 99, 107];
+const avatars = [0, 3, 22, 50, 68, 85, 92, 99, 107, 305];
 const selected = {cast: 0, scene: 0};
 let visible = [];
 let current = 0;
@@ -22,7 +22,11 @@ for (const o of stickers) {
   o.display = o.cast.join(' + ');
   o.file = `${o.code}-${o.cast.join('+')}-${o.label}.png`;
   const related = Object.keys(synonyms).filter(k => synonyms[k].includes(o.id));
-  o.text = [o.file.slice(0, -4), ...o.cast.map(name => alias[name]), o.style, o.id > 108 ? '新增' : '首批', ...o.tags, ...related].join(' ').toLowerCase();
+  o.raw = `raw/${o.code}.webp`;
+  const pair = o.cast.includes('Claude') && o.cast.includes('DeepSeek');
+  o.pair = pair;
+  o.text = [pair ? '宠 偏爱 橘鲸 橙鲸 橘子鲸鱼' : '', o.cast.length > 1 ? '多人 互动' : '单人',
+    ['', '', '双人', '三人'][o.cast.length],o.file.slice(0, -4), ...o.cast.map(name => alias[name]), o.style, o.id > 256 ? '新增' : '原有', ...o.tags, ...related].join(' ').toLowerCase();
 }
 
 function filters(group, choices) {
@@ -44,6 +48,22 @@ function filters(group, choices) {
   });
 }
 
+function inSeries(o, key) {
+  switch (key) {
+    case '': return true;
+    case 'new': return o.id > 256;
+    case 'old': return o.id <= 108;
+    case 'prev': return o.id <= 256;
+    case 'whale': return o.style === '偏心小鲸鱼';
+    case 'duet': return o.pair;
+    case 'solo': return o.cast.length === 1;
+    case '双人': return o.cast.length === 2;
+    case 'multi': return o.cast.length > 1;
+    case 'trio': return o.cast.length === 3;
+    default: return o.style === key;
+  }
+}
+let shown = 0;
 function show() {
   for (const [group, index] of Object.entries(selected)) {
     Array.from(byId(group).children).forEach((button, i) => {
@@ -52,12 +72,13 @@ function show() {
   }
   const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const set = series.value;
+  byId('whalePack').hidden = set !== 'whale';
   shortcuts.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.series === set)));
   visible = stickers.filter(o =>
-    (!set || (set === 'new' && o.id > 108) || (set === 'old' && o.id <= 108) || set === o.style) &&
+    inSeries(o, set) &&
     (!selected.cast || o.cast.includes(people[selected.cast])) &&
     (!selected.scene || o.tags.includes(scenes[selected.scene])) &&
-    terms.every(q => o.text.includes(q))
+    terms.every(q => /^\d+$/.test(q) ? o.id === Number(q) || o.label.includes(q) : o.text.includes(q))
   );
   if (!selected.cast && !selected.scene && !terms.length) {
     visible.sort((a,b) => (rank.get(a.id) ?? 1000) - (rank.get(b.id) ?? 1000));
@@ -65,7 +86,14 @@ function show() {
   draw.disabled = !visible.length;
   byId('empty').hidden = visible.length > 0;
   byId('count').textContent = visible.length + ' 张';
-  const cards = visible.map((o, i) => {
+  byId('cards').replaceChildren();
+  shown = 0;
+  moreCards();
+}
+
+function moreCards() {
+  const cards = visible.slice(shown, shown + 72).map((o, offset) => {
+    const i = shown + offset;
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML = `
@@ -73,7 +101,7 @@ function show() {
         <img width="288" height="288" src="${o.thumb}" loading="${i < 6 ? 'eager' : 'lazy'}" alt="${o.label}">
       </a>
       <a class="quick" href="${o.png}" download="${o.file}" aria-label="下载${o.label}" title="下载 PNG">
-        <span>${o.code}</span>${o.people ? "双人" : o.name}<svg aria-hidden="true"><use href="#save-icon"/></svg>
+        <span>${o.code}</span>${o.cast.length === 3 ? "三人" : o.people ? "双人" : o.name}<svg aria-hidden="true"><use href="#save-icon"/></svg>
       </a>`;
     card.querySelector('.view').onclick = e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -82,7 +110,16 @@ function show() {
     };
     return card;
   });
-  byId('cards').replaceChildren(...cards);
+  shown += cards.length;
+  byId('cards').append(...cards);
+  byId('more').hidden = shown >= visible.length;
+  byId('more').textContent = '再看 ' + Math.min(72, visible.length - shown) + ' 张';
+}
+byId('more').onclick = moreCards;
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting && shown < visible.length) moreCards();
+  }, {rootMargin:'500px'}).observe(byId('more'));
 }
 
 function openImage(i) {
@@ -153,6 +190,7 @@ function changeSeries(value) {
   series.value = value;
   if (location.protocol !== 'file:') {
     const url = new URL(location.href);
+    url.searchParams.delete("edit");
     if (value) url.searchParams.set('set', value);
     else url.searchParams.delete('set');
     history.replaceState(null, '', url);

@@ -1,17 +1,29 @@
-# AI 娘表情包
+# AI 娘表情包 · 1024 张
 
-[打开选图页](https://qizishi.github.io/ai-girl-stickers/) · [下载全部 256 张和离线选图页](https://qizishi.github.io/ai-girl-stickers/ai-girl-stickers.zip?v=256) · [查看编号总览](https://qizishi.github.io/ai-girl-stickers/overview.jpg?v=256)
+[选表情](https://qizishi.github.io/ai-girl-stickers/) · [从空白画布开始做](https://qizishi.github.io/ai-girl-stickers/?edit=blank) · [下载整包和分包](https://github.com/QiZishi/ai-girl-stickers/releases/tag/v1024)
 
-在电脑或手机上按角色、场景、画风或台词找表情。也可以用「抽一张」从当前结果里随机选图。点开图片可以复制、保存或查看原图。每张原图都是 512 × 512 的透明 PNG。整包解压后打开「点这里选图.html」即可离线使用。
+图库有 546 张单人表情、274 张双人表情、204 张三人表情，都是 512 × 512 透明 PNG。前 256 张保留原编号。多人图可以从每位出场角色的分类里找到，整包里只收一份。
 
-[只看新增 148 张](https://qizishi.github.io/ai-girl-stickers/?set=new) · [看 22 张双人表情](https://qizishi.github.io/ai-girl-stickers/?set=双人)
+- [偏心小鲸鱼](https://qizishi.github.io/ai-girl-stickers/?set=whale) 收录 108 张，讲 Claude 给鲸鱼娘留饭、盖被子、帮忙改代码和鲸鱼娘反过来照顾她的日常。[两位所有同框表情](https://qizishi.github.io/ai-girl-stickers/?set=duet) 共 132 张。
+- [热梗改编](https://qizishi.github.io/ai-girl-stickers/?set=热梗) 和 [经典回放](https://qizishi.github.io/ai-girl-stickers/?set=经典回放) 各 96 张。[三人同框](https://qizishi.github.io/ai-girl-stickers/?set=trio) 里还能看到围观、拆台和互相打掩护。
+- 搜索时可用空格组合角色和台词，比如「克劳德 大肥鱼 第三碗」。也可以从筛选结果里抽一张。
 
-前 108 张保留原编号。新增 72 张小剧场、18 张像素表情，漫画、团子、水墨和涂鸦各 9 张，还有 22 张双人表情。
+## 自己做表情
 
-按角色筛选可找到 DeepSeek 52 张，GPT、Claude、Qwen 各 48 张，Gemini 37 张，Grok 33 张，GLM 和 Kimi 各 6 张。双人表情在两个角色下都能找到，每张在整包中只收录一次。
+点开任意一张图，选「改字 / 加角色」即可换字。原画和文字分开，画在同一张底图里的人物会一起移动。
 
-## 角色与使用说明
+要让角色分开活动，点「做表情」。在「角色」中选人，再点一个动作，重复这一步就能放进多位角色。每人有 12 个姿势和角度，也可从「更多表情」里选单人插画。画布下方可以切换图层，支持拖动、旋转、缩放、翻转、调整前后顺序、加配件和多行对白。点击「导出 PNG」后可长按保存。编辑在浏览器本地完成，刷新页面会清空编辑内容。
 
-这套非官方同人表情基于 [EDMOK 整理的蓝色大肥鱼档案馆 Q 版立绘](https://fisharchive.cc/characters)，重新绘制了动作、神态和道具，另配中文台词。鲸鱼娘角色原作为[上善无形](https://space.bilibili.com/4456176)，DeepSeek 元素二次设计为 [ZipZipPipe](https://space.bilibili.com/4168597)。配文和场景参考[同人表情墙](https://fisharchive.cc/gallery)和[梗鲸](https://aigengtu.com/characters)。
+[试着改第 641 张的台词](https://qizishi.github.io/ai-girl-stickers/?edit=641) · [查看编号总览](https://qizishi.github.io/ai-girl-stickers/overview.jpg?v=1024)
 
-按[档案馆说明](https://fisharchive.cc/about#license)，本套角色二创采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。可免费下载用于非商业交流。转发或改编请保留署名、出处与协议链接，改编时注明修改并按相同协议分享。各角色及第三方素材的权利归各自权利人所有。
+## 角色和灵感
+
+八位角色参考 [EDMOK 整理的蓝色大肥鱼档案馆 Q 版立绘](https://fisharchive.cc/characters)。鲸鱼娘原作是[上善无形](https://space.bilibili.com/4456176)，DeepSeek 元素二次设计为 [ZipZipPipe](https://space.bilibili.com/4168597)。MiniMax 参考[小中大老师的人设讨论](https://www.bilibili.com/video/BV1kK1aztE2u/)及[小海螺同人](https://www.bilibili.com/video/BV1eFus6QEdG/)，在这套表情里是个爱拍花絮的小导演。所有表情重新绘制动作、神态和道具，另配中文台词。
+
+互动灵感参考[同人表情墙](https://fisharchive.cc/gallery)、[梗鲸](https://aigengtu.com/characters)、B 站的[鲸鱼娘与 Claude](https://www.bilibili.com/video/BV139HA6JEE6/)、[从深海赶来的大肥鱼](https://www.bilibili.com/video/BV1Kinj6LEsf/)和[我要吃白饭](https://www.bilibili.com/video/BV1vUHz6bETT/)。
+
+梗的用法参考 B 站[厉娜体](https://www.bilibili.com/video/BV16vW46qEpt/)、[做完你的做你的](https://www.bilibili.com/video/BV1hNn7zvErW/)、[懂你意思](https://www.bilibili.com/video/BV1gjUkzGEjp/)、[肥嘟嘟](https://www.bilibili.com/video/BV1n48E6aEcr/)、[不烧心](https://www.bilibili.com/video/BV19Ba66nEaX/)和历年梗盘点（[2021](https://www.bilibili.com/video/BV19T4y1C7NC/)、[2022](https://www.bilibili.com/video/BV1pM411z7eU/)、[2023](https://www.bilibili.com/video/BV1Li4y167fr/)、[2024](https://www.bilibili.com/video/BV1AqzqYDEr1/)、[2025](https://www.bilibili.com/video/BV1LirKB7Eia/)、[2026](https://www.bilibili.com/video/BV1ZQau63EUf/)）。不少台词结合了角色设定和工作、学习场景改写。
+
+## 使用说明
+
+参照[档案馆说明](https://fisharchive.cc/about#license)，本套非官方同人表情采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。可免费下载用于非商业交流。转发或改编请保留署名、出处与协议链接，改编时注明修改并按相同协议分享。各角色及第三方素材的权利归各自权利人所有。
