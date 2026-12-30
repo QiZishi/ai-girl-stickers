@@ -1,13 +1,10 @@
 name: Package sticker downloads
-on:
-  push:
-    tags: ['v1024']
-  workflow_dispatch:
+on: workflow_dispatch
 permissions:
   contents: write
 jobs:
   package:
-    if: github.ref == 'refs/tags/v1024'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -15,10 +12,12 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tools/bundle.py "$RUNNER_TEMP"
-      - name: Upload verified archives to the draft
+      - name: Stage new archives without replacing the public downloads
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          test "$(gh release view v1024 --json isDraft --jq .isDraft)" = true
-          gh release upload v1024 "$RUNNER_TEMP/AI-stickers-1024.zip" "$RUNNER_TEMP/Claude-DeepSeek-108.zip"
+          for name in Claude-DeepSeek-108 AI-stickers-1024; do
+            mv "$RUNNER_TEMP/$name.zip" "$RUNNER_TEMP/$name.next.zip"
+            gh release upload v1024 "$RUNNER_TEMP/$name.next.zip"
+          done

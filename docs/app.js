@@ -6,6 +6,8 @@ const full = byId('full');
 const series = byId('series');
 const shortcuts = document.querySelectorAll('[data-series]');
 const draw = byId('draw');
+const whale = document.querySelector('[data-series="whale"]');
+const whaleOption = new Option(whale.textContent, 'whale');
 const canCopy = location.protocol !== 'file:' && Boolean(window.ClipboardItem && navigator.clipboard?.write);
 const scenes = ['不限', '工作', '学习', '日常', '吐槽', '打气', '关心'];
 const people = ['全部', ...new Set(stickers.map(o => o.name))];
@@ -16,17 +18,31 @@ let current = 0;
 
 for (const o of stickers) {
   o.code = String(o.id).padStart(3, '0');
-  o.png = `png/${o.code}.png`;
-  o.thumb = `thumb/${o.code}.webp`;
+  o.png = `png/${o.code}.png?v=1`;
+  o.thumb = `thumb/${o.code}.webp?v=1`;
   o.cast = o.people || [o.name];
   o.display = o.cast.join(' + ');
-  o.file = `${o.code}-${o.cast.join('+')}-${o.label}.png`;
+  o.title = `${o.code} ${o.label}`;
+  o.file = o.title + '.png';
   const related = Object.keys(synonyms).filter(k => synonyms[k].includes(o.id));
   o.raw = `raw/${o.code}.webp`;
   const pair = o.cast.includes('Claude') && o.cast.includes('DeepSeek');
   o.pair = pair;
   o.text = [pair ? '宠 偏爱 橘鲸 橙鲸 橘子鲸鱼' : '', o.cast.length > 1 ? '多人 互动' : '单人',
-    ['', '', '双人', '三人'][o.cast.length],o.file.slice(0, -4), ...o.cast.map(name => alias[name]), o.style, o.id > 256 ? '新增' : '原有', ...o.tags, ...related].join(' ').toLowerCase();
+    ['', '', '双人', '三人'][o.cast.length], o.title, o.display, ...o.cast.map(name => alias[name]), o.style, ...o.tags, ...related].join(' ').toLowerCase();
+}
+
+const whaleCast = new Set(stickers.filter(o => inSeries(o, 'whale')).flatMap(o => o.cast));
+function selectCast(index) {
+  selected.cast = index;
+  const available = whaleCast.has(people[index]);
+  whale.hidden = !available;
+  // Remove the option entirely so native mobile pickers also omit the topic.
+  if (available && !whaleOption.parentNode) series.add(whaleOption, 1);
+  if (!available) {
+    whaleOption.selected = false;
+    whaleOption.remove();
+  }
 }
 
 function filters(group, choices) {
@@ -41,7 +57,13 @@ function filters(group, choices) {
     }
     button.append(name);
     button.onclick = () => {
-      selected[group] = index;
+      if (group === 'cast') {
+        const active = series.value;
+        selectCast(index);
+        if (active === 'whale' && whale.hidden) return changeSeries('');
+      } else {
+        selected.scene = index;
+      }
       show();
     };
     byId(group).append(button);
@@ -51,9 +73,6 @@ function filters(group, choices) {
 function inSeries(o, key) {
   switch (key) {
     case '': return true;
-    case 'new': return o.id > 256;
-    case 'old': return o.id <= 108;
-    case 'prev': return o.id <= 256;
     case 'whale': return o.style === '偏心小鲸鱼';
     case 'duet': return o.pair;
     case 'solo': return o.cast.length === 1;
@@ -63,6 +82,13 @@ function inSeries(o, key) {
     default: return o.style === key;
   }
 }
+function matchSearch(value) {
+  const terms = value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return o => terms.every(q => /^\d+$/.test(q)
+    ? o.id === Number(q) || o.label.includes(q)
+    : o.text.includes(q) || o.label.toLowerCase().replace(/[，。！？、…\s]/g, '').includes(q));
+}
+
 let shown = 0;
 function show() {
   for (const [group, index] of Object.entries(selected)) {
@@ -70,7 +96,7 @@ function show() {
       button.setAttribute('aria-pressed', String(index === i));
     });
   }
-  const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = matchSearch(search.value);
   const set = series.value;
   byId('whalePack').hidden = set !== 'whale';
   shortcuts.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.series === set)));
@@ -78,9 +104,9 @@ function show() {
     inSeries(o, set) &&
     (!selected.cast || o.cast.includes(people[selected.cast])) &&
     (!selected.scene || o.tags.includes(scenes[selected.scene])) &&
-    terms.every(q => /^\d+$/.test(q) ? o.id === Number(q) || o.label.includes(q) : o.text.includes(q))
+    matches(o)
   );
-  if (!selected.cast && !selected.scene && !terms.length) {
+  if (!selected.cast && !selected.scene && !search.value.trim()) {
     visible.sort((a,b) => (rank.get(a.id) ?? 1000) - (rank.get(b.id) ?? 1000));
   }
   draw.disabled = !visible.length;
@@ -97,11 +123,11 @@ function moreCards() {
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML = `
-      <a class="view" href="${o.png}" aria-label="查看${o.display}，${o.label}">
-        <img width="288" height="288" src="${o.thumb}" loading="${i < 6 ? 'eager' : 'lazy'}" alt="${o.label}">
+      <a class="view" href="${o.png}" aria-label="查看${o.title}">
+        <img width="288" height="288" src="${o.thumb}" loading="${i < 6 ? 'eager' : 'lazy'}" alt="${o.title}">
       </a>
-      <a class="quick" href="${o.png}" download="${o.file}" aria-label="下载${o.label}" title="下载 PNG">
-        <span>${o.code}</span>${o.cast.length === 3 ? "三人" : o.people ? "双人" : o.name}<svg aria-hidden="true"><use href="#save-icon"/></svg>
+      <a class="quick" href="${o.png}" download="${o.file}" aria-label="下载${o.title}" title="下载 ${o.title}.png">
+        <span>${o.title}</span><svg aria-hidden="true"><use href="#save-icon"/></svg>
       </a>`;
     card.querySelector('.view').onclick = e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -125,8 +151,7 @@ if ('IntersectionObserver' in window) {
 function openImage(i) {
   current = (i + visible.length) % visible.length;
   const o = visible[current];
-  byId('title').textContent = o.code + '  ' + o.display + ' · ' + o.label;
-  full.alt = o.label;
+  byId('title').textContent = full.alt = o.title;
   full.src = o.png;
   full.style.visibility = 'hidden';
   byId('copy').disabled = true;
@@ -202,9 +227,11 @@ shortcuts.forEach(button => {
   button.onclick = () => changeSeries(series.value === button.dataset.series ? '' : button.dataset.series);
 });
 const initial = new URLSearchParams(location.search).get('set');
+if (initial === 'whale') selectCast(people.indexOf('DeepSeek'));
 if ([...series.options].some(o => o.value === initial)) series.value = initial;
 byId('reset').onclick = () => {
-  selected.cast = selected.scene = 0;
+  selectCast(0);
+  selected.scene = 0;
   search.value = '';
   changeSeries('');
 };

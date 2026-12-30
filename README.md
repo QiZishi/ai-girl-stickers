@@ -2,15 +2,17 @@
 
 [选表情](https://qizishi.github.io/ai-girl-stickers/) · [从空白画布开始做](https://qizishi.github.io/ai-girl-stickers/?edit=blank) · [下载整包和分包](https://github.com/QiZishi/ai-girl-stickers/releases/tag/v1024)
 
-图库有 546 张单人表情、274 张双人表情、204 张三人表情，都是 512 × 512 透明 PNG。前 256 张保留原编号。多人图可以从每位出场角色的分类里找到，整包里只收一份。
+图库有 546 张单人表情、274 张双人表情、204 张三人表情，都是 512 × 512 透明 PNG。多人图可以从每位出场角色的分类里找到，整包里只收一份。
 
-- [偏心小鲸鱼](https://qizishi.github.io/ai-girl-stickers/?set=whale) 收录 108 张，讲 Claude 给鲸鱼娘留饭、盖被子、帮忙改代码和鲸鱼娘反过来照顾她的日常。[两位所有同框表情](https://qizishi.github.io/ai-girl-stickers/?set=duet) 共 132 张。
+- 在 DeepSeek 和 Claude 页可以打开[偏心小鲸鱼](https://qizishi.github.io/ai-girl-stickers/?set=whale)。专题收录 108 张，讲 Claude 给鲸鱼娘留饭、盖被子、帮忙改代码和鲸鱼娘反过来照顾她的日常。[两位所有同框表情](https://qizishi.github.io/ai-girl-stickers/?set=duet) 共 132 张。
 - [热梗改编](https://qizishi.github.io/ai-girl-stickers/?set=热梗) 和 [经典回放](https://qizishi.github.io/ai-girl-stickers/?set=经典回放) 各 96 张。[三人同框](https://qizishi.github.io/ai-girl-stickers/?set=trio) 里还能看到围观、拆台和互相打掩护。
 - 搜索时可用空格组合角色和台词，比如「克劳德 大肥鱼 第三碗」。也可以从筛选结果里抽一张。
 
 ## 自己做表情
 
 点开任意一张图，选「改字 / 加角色」即可换字。原画和文字分开，画在同一张底图里的人物会一起移动。
+
+制作台顶部的「选表情」可以搜索全部 1024 张。输入编号、配文或角色，比如「168 风好大啊」。点选表情就能直接改字，选错可以撤销。图库和下载文件统一用编号加配文命名。
 
 要让角色分开活动，点「做表情」。在「角色」中选人，再点一个动作，重复这一步就能放进多位角色。每人有 12 个姿势和角度，也可从「更多表情」里选单人插画。画布下方可以切换图层，支持拖动、旋转、缩放、翻转、调整前后顺序、加配件和多行对白。点击「导出 PNG」后可长按保存。编辑在浏览器本地完成，刷新页面会清空编辑内容。
 

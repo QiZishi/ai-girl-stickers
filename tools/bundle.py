@@ -14,8 +14,7 @@ data = (site / 'stickers.js').read_text(encoding='utf-8')
 items = json.loads(data.split('const stickers = ', 1)[1].split('];', 1)[0] + ']')
 assert [o['id'] for o in items] == list(range(1, 1025))
 for o in items:
-    people = '+'.join(o.get('people', [o['name']]))
-    o['file'] = f"{o['id']:03}-{people}-{o['label']}.png"
+    o['file'] = f"{o['id']:03} {o['label']}.png"
     assert '/' not in o['file'] and chr(92) not in o['file']
 
 
@@ -24,15 +23,15 @@ def offline_page(a):
     h=re.sub(r' *<script defer .*?</script>\n','',h)
     h=re.sub(r'<a id="pack".*?</a>',f'<a class="action" href="{url}">在线版</a>',h,flags=re.S)
     h=h.split('  <dialog id="studio"')[0]
-    h=h.replace('上方可直接下载整包或查看总览。','上方可以查看总览。').replace('overview.jpg?v=1024','1024张总览.jpg')
-    for n in [22,641]:h=h.replace(f'thumb/{n:03}.webp','聊天表情/'+a[n-1]['file'])
-    h=h.replace('<link rel="stylesheet" href="style.css?v=1024">','<style>\n'+(site/'style.css').read_text()+'</style>')
+    h=h.replace('上方可直接下载整包或查看总览。','上方可以查看总览。').replace('overview.jpg?v=1024a','1024张总览.jpg')
+    for n in [22,641]:h=h.replace(f'thumb/{n:03}.webp'+('?v=1' if n==641 else ''),'聊天表情/'+a[n-1]['file'])
+    h=re.sub(r'<link rel="stylesheet" href="style\.css[^"]*">', lambda _: '<style>\n'+(site/'style.css').read_text()+'</style>',h)
     js=(site/'app.js').read_text()
     js=re.sub(r'  o\.(?:png|thumb|raw) = `.*?`;\n','',js)
     js=js.replace('  const related =',"  o.png = o.thumb = '聊天表情/' + o.file;\n  const related =")
     js+="\nbyId('edit').onclick=()=>window.open('"+url+"?edit='+visible[current].id,'_blank','noopener');\nbyId('create').onclick=()=>window.open('"+url+"?edit=blank','_blank','noopener');\n"
     h=h.replace('改字 / 加角色','在线改字').replace('>做表情</button>','>在线制作</button>')+'<script>\n'+(site/'stickers.js').read_text()+js+'</script>\n</body></html>\n'
-    assert not re.search(r'/Users/|file://|\.env\b|token=|<script defer|thumb/|png/|raw/',h)
+    assert not re.search(r'/Users/|file://|\.env\b|token=|<script defer|<link rel="stylesheet"|thumb/|png/|raw/',h)
     return h
 
 
@@ -48,7 +47,7 @@ MiniMax 小导演参考　小中大老师 https://www.bilibili.com/video/BV1kK1a
 https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans
 请保留署名、来源与协议链接。改编时请注明修改，按相同协议分享。
 """
-note='解压后打开「点这里选图.html」可离线搜索、预览和选图。「聊天表情」里是 1024 张 512 × 512 透明 PNG。\n做表情或改字需要联网打开网站。选中喜欢的图片后点击「改字 / 加角色」，也可以在首页点「做表情」从空白画布开始。\n\n'+credits
+note='解压后打开「点这里选图.html」可离线搜索、预览和选图。「聊天表情」里是 1024 张 512 × 512 透明 PNG。\n做表情或改字需要联网打开网站。选中喜欢的图片后点击「改字 / 加角色」，也可以在首页点「做表情」，在制作台中点「选表情」，输入配文、编号或角色找图。\n\n'+credits
 
 def add(z, name, content):
     # Fixed timestamps and stored PNGs make the release byte-identical across hosts.

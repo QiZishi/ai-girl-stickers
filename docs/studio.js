@@ -1,9 +1,9 @@
 'use strict';
 (() => {
   const $ = byId, studio = $('studio'), canvas = $('canvas'), ctx = canvas.getContext('2d');
-  const state = () => ({layers:[], active:-1, bg:''});
+  const state = (source=0) => ({source,layers:[], active:-1, bg:''});
   const buffer = new Map(), history = [], future = [];
-  let model = state(), origin, tab, drag, lastControl, status = '', draft = null;
+  let model = state(), tab, drag, lastControl, status = '', fromBlank = false;
   const currentLayer = () => model.layers[model.active];
   const clamp = (x,lo,hi) => Math.min(hi,Math.max(lo,x));
   const snapshot = () => JSON.stringify(model);
@@ -139,6 +139,7 @@
   }
   function update(mode=tab) {
     choose(mode);
+    $('studioTitle').textContent = model.source ? stickers[model.source-1].title : '表情制作台';
     const l=currentLayer(), isText=l?.text!=null;
     $('layers').replaceChildren(...model.layers.map((v,i)=>{
       const btn=document.createElement('button');
@@ -226,8 +227,8 @@
       update(!currentLayer()?'role':tab==='text'&&currentLayer().src?'arrange':tab);
     };
   }
-  $('blank').onclick=()=>{remember();model=state();update('role')};
-  $('restore').onclick=()=>{remember();model=JSON.parse(origin);update(currentLayer()?.text!=null?'text':'role')};
+  $('blank').onclick=()=>{remember();model=state(model.source);update('role')};
+  $('restore').onclick=()=>{remember();loadTemplate(stickers[model.source-1])};
   $('undo').onclick=()=>step(history,future); $('redo').onclick=()=>step(future,history);
   function point(e) {
     const r=canvas.getBoundingClientRect();
@@ -263,8 +264,8 @@
     const button=document.createElement('button'), img=new Image();
     const src=item.raw||'parts/'+item.id+'.webp';
     img.loading='lazy';img.src=src;img.alt='';
-    button.append(img,document.createTextNode(item.label));
-    button.title=item.label;
+    button.append(img,document.createTextNode(item.title||item.label));
+    button.title=item.title||item.label;
     button.onclick=()=>{
       remember();
       const other=model.layers.filter(l=>l.kind==='role'),count=other.length;
@@ -292,25 +293,81 @@
     $('portraits').scrollTop=0;
   }
   $('which').onchange=$('kind').onchange=portraits;
-  function start(o) {
-    const key=o?.id||0;
-    if(!draft||draft.key!==key) {
-      model=state();history.length=future.length=0;buffer.clear();
-      if(o){
-        const t=textLayer(o.label,446,Math.min(100,Math.floor(448/[...o.label].length)));
-        fitWords(t);
-        model.layers=[picture(o.raw,o.display,256,214,395,'base'),t];model.active=1;
-      }
-      origin=snapshot();
-      draft={key};
-      $('which').value=o?.name||'Claude';$('kind').value='pose';portraits();
-      $('props').replaceChildren(...parts.filter(p=>p.name==='配件').map(item=>asset(item,true)));
+  function loadTemplate(o) {
+    buffer.clear();
+    model=state(o?.id);
+    if(o){
+      const t=textLayer(o.label,446,Math.min(100,Math.floor(448/[...o.label].length)));
+      fitWords(t);
+      model.layers=[picture(o.raw,o.display,256,214,395,'base'),t];model.active=1;
     }
-    $('studioTitle').textContent=o?'改表情 · '+o.code:'表情制作台';
     drag=null;lastControl=null;
-    studio.showModal();
-    update(currentLayer()?.text!=null?'text':'role');
+    $('which').value=o?.name||'Claude';$('kind').value='pose';portraits();
+    update(o?'text':'role');
     studio.scrollTop=0;
+  }
+  function start(o) {
+    studio.showModal();
+    if (o ? model.source!==o.id : !fromBlank) {
+      history.length=future.length=0;
+      loadTemplate(o);
+    } else {
+      update(currentLayer()?.text!=null?'text':'role');
+      studio.scrollTop=0;
+    }
+    fromBlank=!o;
+    if (!$('props').childElementCount) $('props').append(...parts.filter(p=>p.name==='配件').map(item=>asset(item,true)));
+  }
+
+  const picker=$('picker'), query=$('pickQuery'), list=$('pickList');
+  let matches=[];
+  function pickTemplate(o) {
+    remember();
+    picker.close();
+    loadTemplate(o);
+    $('words').focus({preventScroll:true});
+    $('words').select();
+  }
+  function appendChoices() {
+    const start=list.childElementCount;
+    for (const o of matches.slice(start,start+48)) {
+      const btn=document.createElement('button'), img=new Image();
+      img.loading='lazy';img.alt='';img.src=o.thumb;
+      btn.append(img,document.createTextNode(o.title));
+      btn.onclick=()=>pickTemplate(o);
+      list.append(btn);
+    }
+    $('pickMore').hidden=list.childElementCount>=matches.length;
+  }
+  function findChoices() {
+    matches=stickers.filter(matchSearch(query.value));
+    $('pickCount').textContent=matches.length+' 张';
+    $('pickEmpty').hidden=matches.length>0;
+    list.replaceChildren();
+    $('pickScroll').scrollTop=0;
+    appendChoices();
+  }
+  $('pick').onclick=()=>{
+    query.value='';
+    picker.showModal();
+    findChoices();
+    if (matchMedia('(pointer:fine)').matches) query.focus();
+  };
+  $('closePicker').onclick=()=>picker.close();
+  $('pickReset').onclick=()=>{query.value='';findChoices();query.focus()};
+  query.oninput=findChoices;
+  query.onkeydown=e=>{
+    if (e.key==='Enter' && !e.isComposing && e.keyCode!==229) {
+      e.preventDefault();
+      if (matches.length===1) pickTemplate(matches[0]);
+      else query.blur();
+    }
+  };
+  $('pickMore').onclick=appendChoices;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry])=>{
+      if(entry.isIntersecting && picker.open) appendChoices();
+    },{root:$('pickScroll'),rootMargin:'300px'}).observe($('pickMore'));
   }
   $('edit').onclick=()=>start(visible[current]);
   $('create').onclick=()=>start(null);
@@ -319,6 +376,10 @@
     paint();
     if($('finish').disabled)return;
     const url=canvas.toDataURL('image/png');
+    const caption=model.layers.filter(l=>l.text?.trim()).map(l=>l.text.trim()).join(' ')
+      .replace(/[\\/:*?"<>|\r\n]+/g,' ').trim().slice(0,80);
+    const original=stickers[model.source-1];
+    $('getResult').download=(original ? original.code+' ' : '')+(caption || original?.label || '我的AI娘表情')+'.png';
     $('result').src=$('getResult').href=url;
     $('exported').showModal();
   };

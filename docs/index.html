@@ -8,14 +8,14 @@
   <meta name="description" content="GPT、DeepSeek、Claude、Gemini、Qwen、Grok 等 9 位 AI 娘的 1024 张聊天表情。搜台词、按场景选图，一键下载透明 PNG 或离线整包。">
   <meta property="og:title" content="AI 娘表情包 · 1024 张免费下载">
   <meta property="og:description" content="从已读乱回到互相甩锅。9 位 AI 娘，478 张双人和三人互动，还能自己搭角色、改台词。">
-  <meta property="og:image" content="https://qizishi.github.io/ai-girl-stickers/preview.jpg?v=1024">
+  <meta property="og:image" content="https://qizishi.github.io/ai-girl-stickers/preview.jpg?v=1024a">
   <meta property="og:url" content="https://qizishi.github.io/ai-girl-stickers/">
   <link rel="icon" href="thumb/022.webp">
-  <link rel="stylesheet" href="style.css?v=1024">
+  <link rel="stylesheet" href="style.css?v=1024-picker">
   <script defer src="stickers.js?v=1024"></script>
   <script defer src="parts.js?v=1024"></script>
-  <script defer src="app.js?v=1024"></script>
-  <script defer src="studio.js?v=1024"></script>
+  <script defer src="app.js?v=1024-picker"></script>
+  <script defer src="studio.js?v=1024-picker"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -34,14 +34,14 @@
         <button id="theme" class="icon" title="切换深浅背景" aria-label="切换深浅背景" aria-pressed="false">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
         </button>
-        <a id="pack" class="action" href="https://github.com/QiZishi/ai-girl-stickers/releases/download/v1024/AI-stickers-1024.zip" download="AI娘表情包1024.zip" title="全部 1024 张 PNG 和离线选图页，约 351 MB">
+        <a id="pack" class="action" href="https://github.com/QiZishi/ai-girl-stickers/releases/download/v1024/AI-stickers-1024.zip" download="AI娘表情包1024.zip" title="全部 1024 张 PNG 和离线选图页，约 353 MB">
           <svg><use href="#save-icon"/></svg>下载整包
         </a>
       </div>
       <nav id="cast" aria-label="按角色选择"></nav>
       <div class="bar">
         <nav id="scene" aria-label="按场景选择"></nav>
-        <div class="meta"><a href="overview.jpg?v=1024" target="_blank" rel="noopener">看总览</a><span id="count" aria-live="polite"></span></div>
+        <div class="meta"><a href="overview.jpg?v=1024a" target="_blank" rel="noopener">看总览</a><span id="count" aria-live="polite"></span></div>
       </div>
     </div>
   </header>
@@ -50,8 +50,6 @@
     <div class="tools">
       <select id="series" aria-label="按系列筛选">
         <option value="">全部系列</option>
-        <option value="new">新增 768 张</option>
-        <option value="whale">偏心小鲸鱼</option>
         <option value="duet">橘子和鲸鱼</option>
         <option value="热梗">热梗改编</option>
         <option value="经典回放">经典回放</option>
@@ -63,7 +61,6 @@
         <option>千问茶楼</option><option>弹幕嘴替</option><option>图书委员</option><option>月下长文</option><option>片场</option>
         <option>龙猫拌嘴</option><option>上线前夜</option><option>深夜电台</option><option>论文互审</option><option>同事日常</option>
         <option>群聊现场</option><option>奶茶局</option><option>互相拆台</option><option>海螺找鲸</option><option>图书馆夜班</option><option>反向安慰</option>
-        <option value="prev">原有 256 张</option>
         <option value="双人">双人接梗</option>
         <option>小剧场</option>
         <option>像素</option>
@@ -71,18 +68,16 @@
         <option>团子</option>
         <option>水墨</option>
         <option>涂鸦</option>
-        <option value="old">首批 108 张</option>
       </select>
-      <button data-series="new" aria-pressed="false">只看新增</button>
       <button data-series="multi" aria-pressed="false">多人互动</button>
-      <button data-series="whale" aria-pressed="false" class="whale"><img width="24" height="24" src="thumb/641.webp" alt="">偏心小鲸鱼</button>
+      <button data-series="whale" aria-pressed="false" class="whale" hidden><img width="24" height="24" src="thumb/641.webp?v=1" alt="">偏心小鲸鱼</button>
       <button data-series="热梗" aria-pressed="false">热梗改编</button>
       <button data-series="经典回放" aria-pressed="false">经典回放</button>
       <button id="draw" aria-label="随机抽一张" title="从当前结果里随机抽一张">
         <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-12 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1m8 0h.1m-4 4h.1m-4 4h.1m8 0h.1" stroke-width="2.8"/></g></svg>抽一张
       </button>
     </div>
-    <aside id="whalePack" hidden>偏心小鲸鱼 · 108 张互动表情 <a href="https://github.com/QiZishi/ai-girl-stickers/releases/download/v1024/Claude-DeepSeek-108.zip">下载专题包</a></aside>
+    <aside id="whalePack" hidden>偏心小鲸鱼 <a href="https://github.com/QiZishi/ai-girl-stickers/releases/download/v1024/Claude-DeepSeek-108.zip">下载完整专题包（108 张）</a></aside>
     <div id="cards"></div>
     <button id="more" class="action" hidden>加载更多</button>
     <div id="empty" hidden>没有找到匹配的表情。<br><button class="action" id="reset">清空筛选</button></div>
@@ -111,6 +106,7 @@
   <dialog id="studio" aria-labelledby="studioTitle">
     <div class="studioTop">
       <strong id="studioTitle">表情制作台</strong>
+      <button id="pick" class="action maker" aria-haspopup="dialog" aria-controls="picker"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 3 3 4-6 5 6"/></svg>选表情</button>
       <button id="undo" title="撤销">撤销</button><button id="redo">重做</button>
       <button id="finish" class="action">导出 PNG</button>
       <button id="exit" class="icon" aria-label="退出编辑"><svg><use href="#x-icon"/></svg></button>
@@ -152,6 +148,23 @@
         </div>
         <p id="hint" role="status">拖动画布里的图层来摆位置。点角色或配件即可添加。</p>
       </div>
+    </div>
+  </dialog>
+  <dialog id="picker" aria-labelledby="pickerTitle">
+    <div class="heading">
+      <strong id="pickerTitle">选表情</strong>
+      <span id="pickCount" role="status"></span>
+      <button id="closePicker" class="icon" aria-label="返回制作台"><svg><use href="#x-icon"/></svg></button>
+    </div>
+    <label class="search">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="pickQuery" autocomplete="off" enterkeyhint="search" aria-label="搜索表情" placeholder="搜表情名称、编号或角色">
+    </label>
+    <p>选一张替换画布，点「撤销」可找回之前的内容。</p>
+    <div id="pickScroll">
+      <div id="pickList"></div>
+      <button id="pickMore" class="action secondary">查看更多</button>
+      <div id="pickEmpty" hidden>没找到表情，试试更短的关键词。<br><button id="pickReset" class="action secondary">查看全部</button></div>
     </div>
   </dialog>
   <dialog id="exported" aria-label="保存成品">
