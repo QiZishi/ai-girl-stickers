@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbff">
+  <title>AI 娘表情包 · 108 张免费下载</title>
+  <meta name="description" content="GPT、DeepSeek、Claude、Qwen 等 8 位 AI 娘的 108 张聊天表情。搜台词、按场景选图，一键下载透明 PNG 或离线整包。">
+  <meta property="og:title" content="AI 娘表情包 · 108 张免费下载">
+  <meta property="og:description" content="从稳稳接住到一键下班。8 位 AI 娘，工作、学习和日常聊天都用得上。">
+  <meta property="og:image" content="https://qizishi.github.io/ai-girl-stickers/preview.jpg">
+  <meta property="og:url" content="https://qizishi.github.io/ai-girl-stickers/">
+  <link rel="icon" href="thumb/022.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="stickers.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="save-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="x-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <h1>AI 娘表情包</h1><span class="badge">108 张</span>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input id="q" type="search" placeholder="搜台词、角色、编号或心情" aria-label="查找表情" autocomplete="off">
+        </label>
+        <button id="theme" class="icon" title="切换深浅背景" aria-label="切换深浅背景" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+        </button>
+        <a id="pack" class="action" href="ai-girl-stickers.zip" download="AI娘表情包108.zip" title="全部 108 张 PNG 和离线选图页">
+          <svg><use href="#save-icon"/></svg>下载整包<small>36.6 MB</small>
+        </a>
+      </div>
+      <nav id="cast" aria-label="按角色选择"></nav>
+      <div class="bar">
+        <nav id="scene" aria-label="按场景选择"></nav>
+        <div class="meta"><a href="overview.jpg" target="_blank" rel="noopener">看总览</a><span id="count" aria-live="polite"></span></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>开启 JavaScript 可以搜索和筛选。上方可直接下载整包或查看总览。</noscript>
+    <div id="cards"></div>
+    <div id="empty" hidden>没有找到匹配的表情。<br><button class="action" id="reset">清空筛选</button></div>
+  </main>
+  <footer>
+    <p>非官方同人二创 · 参考 <a href="https://fisharchive.cc/characters">蓝色大肥鱼档案馆</a> 的 Q 版立绘，重新绘制动作和表情并配文。</p>
+    <p>鲸鱼娘原作 <a href="https://space.bilibili.com/4456176">上善无形</a>，DeepSeek 元素二次设计 <a href="https://space.bilibili.com/4168597">ZipZipPipe</a>。</p>
+    <p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license">CC BY-NC-SA 4.0</a> · 署名、非商业性使用、相同方式共享 · <a href="https://github.com/QiZishi/ai-girl-stickers">出处与反馈</a></p>
+  </footer>
+  <dialog id="pop" aria-labelledby="title">
+    <div class="heading"><strong id="title"></strong>
+      <button id="close" class="icon" aria-label="关闭" autofocus><svg><use href="#x-icon"/></svg></button>
+    </div>
+    <div class="stage">
+      <button id="prev" class="icon" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <img id="full" alt="" width="512" height="512">
+      <button id="next" class="icon" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="actions">
+      <a id="save" download class="action"><svg><use href="#save-icon"/></svg>下载 PNG</a>
+      <button id="copy" class="action secondary"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg>复制图片</button>
+    </div>
+    <div class="detail"><a id="original" target="_blank" rel="noopener">打开原图</a><span id="status" role="status"></span></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,144 @@
+'use strict';
+const byId = id => document.getElementById(id);
+const modal = byId('pop');
+const search = byId('q');
+const full = byId('full');
+const canCopy = Boolean(window.ClipboardItem && navigator.clipboard?.write);
+const scenes = ['不限', '工作', '学习', '日常', '吐槽', '打气', '关心'];
+const people = ['全部', ...new Set(stickers.map(o => o.name))];
+const avatars = [0, 3, 22, 50, 68, 85, 92, 99, 107];
+const selected = {cast: 0, scene: 0};
+let visible = [];
+let current = 0;
+
+for (const o of stickers) {
+  o.code = String(o.id).padStart(3, '0');
+  o.png = `png/${o.code}.png`;
+  o.thumb = `thumb/${o.code}.webp`;
+  o.file = `${o.code}-${o.name}-${o.label}.png`;
+  const related = Object.keys(synonyms).filter(k => synonyms[k].includes(o.id));
+  o.text = [o.file.slice(0, -4), alias[o.name], ...o.tags, ...related].join(' ').toLowerCase();
+}
+
+function filters(group, choices) {
+  choices.forEach((name, index) => {
+    const button = document.createElement('button');
+    if (group === 'cast' && index) {
+      const avatar = stickers.find(o => o.id === avatars[index]);
+      button.innerHTML = `<span class="face"><img src="${avatar.thumb}" alt=""></span>`;
+    }
+    if (group === 'cast' && !index) {
+      button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>';
+    }
+    button.append(name);
+    button.onclick = () => {
+      selected[group] = index;
+      show();
+    };
+    byId(group).append(button);
+  });
+}
+
+function show() {
+  for (const [group, index] of Object.entries(selected)) {
+    Array.from(byId(group).children).forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(index === i));
+    });
+  }
+  const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  visible = stickers.filter(o =>
+    (!selected.cast || o.name === people[selected.cast]) &&
+    (!selected.scene || o.tags.includes(scenes[selected.scene])) &&
+    terms.every(q => o.text.includes(q))
+  );
+  if (!selected.cast && !selected.scene && !terms.length) {
+    visible.sort((a,b) => (rank.get(a.id) ?? 1000) - (rank.get(b.id) ?? 1000));
+  }
+  byId('empty').hidden = visible.length > 0;
+  byId('count').textContent = visible.length + ' 张';
+  const cards = visible.map((o, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <a class="view" href="${o.png}" aria-label="查看${o.name}，${o.label}">
+        <img width="288" height="288" src="${o.thumb}" loading="${i < 6 ? 'eager' : 'lazy'}" alt="${o.label}">
+      </a>
+      <a class="quick" href="${o.png}" download="${o.file}" aria-label="下载${o.label}" title="下载 PNG">
+        <span>${o.code}</span>${o.name}<svg aria-hidden="true"><use href="#save-icon"/></svg>
+      </a>`;
+    card.querySelector('.view').onclick = e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openImage(i);
+    };
+    return card;
+  });
+  byId('cards').replaceChildren(...cards);
+}
+
+function openImage(i) {
+  current = (i + visible.length) % visible.length;
+  const o = visible[current];
+  byId('title').textContent = o.code + '  ' + o.name + ' · ' + o.label;
+  full.alt = o.label;
+  full.src = o.png;
+  full.style.visibility = 'hidden';
+  byId('copy').disabled = true;
+  byId('original').href = byId('save').href = o.png;
+  byId('save').download = o.file;
+  byId('status').textContent = '正在加载原图';
+  byId('prev').disabled = byId('next').disabled = visible.length <= 1;
+  if (!modal.open) modal.showModal();
+  full.decode().then(() => {
+    if (visible[current] !== o) return;
+    full.style.visibility = '';
+    byId('copy').disabled = false;
+    byId('status').textContent = '512 × 512 · 可长按或右键存图';
+  }).catch(() => {
+    if (visible[current] !== o) return;
+    byId('status').textContent = '原图未加载，请点左侧链接重试';
+  });
+}
+
+byId('copy').hidden = !canCopy;
+byId('copy').onclick = async () => {
+  const o = visible[current];
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = full.naturalWidth;
+    canvas.height = full.naturalHeight;
+    canvas.getContext('2d').drawImage(full, 0, 0);
+    const png = new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    await navigator.clipboard.write([new ClipboardItem({'image/png': png})]);
+    if (visible[current] === o) byId('status').textContent = '图片已复制，可直接粘贴';
+  } catch {
+    if (visible[current] === o) byId('status').textContent = '请长按或右键复制原图';
+  }
+};
+byId('prev').onclick = () => openImage(current - 1);
+byId('next').onclick = () => openImage(current + 1);
+byId('close').onclick = () => modal.close();
+modal.addEventListener('keydown', e => {
+  if (visible.length < 2) return;
+  if (e.key === 'ArrowRight') openImage(current + 1);
+  if (e.key === 'ArrowLeft') openImage(current - 1);
+});
+modal.addEventListener('click', e => {
+  if (e.target !== modal) return;
+  const b = modal.getBoundingClientRect();
+  if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) modal.close();
+});
+byId('theme').onclick = () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  byId('theme').setAttribute('aria-pressed', String(dark));
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#242237' : '#fcfbff';
+};
+byId('reset').onclick = () => {
+  selected.cast = selected.scene = 0;
+  search.value = '';
+  show();
+};
+search.oninput = show;
+filters('cast', people);
+filters('scene', scenes);
+show();
