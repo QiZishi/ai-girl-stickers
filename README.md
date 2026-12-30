@@ -1,10 +1,14 @@
 # AI 娘表情包
 
-[打开选图页](https://qizishi.github.io/ai-girl-stickers/) · [下载全部 108 张和离线选图页](https://qizishi.github.io/ai-girl-stickers/ai-girl-stickers.zip) · [查看编号总览](https://qizishi.github.io/ai-girl-stickers/overview.jpg)
+[打开选图页](https://qizishi.github.io/ai-girl-stickers/) · [下载全部 256 张和离线选图页](https://qizishi.github.io/ai-girl-stickers/ai-girl-stickers.zip?v=256) · [查看编号总览](https://qizishi.github.io/ai-girl-stickers/overview.jpg?v=256)
 
-在电脑或手机上按角色、场景或台词找表情。点开图片可以复制、保存或查看原图。每张原图都是 512 × 512 的透明 PNG。整包解压后打开「点这里选图.html」即可离线使用。
+在电脑或手机上按角色、场景、画风或台词找表情。也可以用「抽一张」从当前结果里随机选图。点开图片可以复制、保存或查看原图。每张原图都是 512 × 512 的透明 PNG。整包解压后打开「点这里选图.html」即可离线使用。
 
-GPT、DeepSeek、Claude 和 Qwen 各 21 张。Gemini、GLM、Grok 和 Kimi 各 6 张。
+[只看新增 148 张](https://qizishi.github.io/ai-girl-stickers/?set=new) · [看 22 张双人表情](https://qizishi.github.io/ai-girl-stickers/?set=双人)
+
+前 108 张保留原编号。新增 72 张小剧场、18 张像素表情，漫画、团子、水墨和涂鸦各 9 张，还有 22 张双人表情。
+
+按角色筛选可找到 DeepSeek 52 张，GPT、Claude、Qwen 各 48 张，Gemini 37 张，Grok 33 张，GLM 和 Kimi 各 6 张。双人表情在两个角色下都能找到，每张在整包中只收录一次。
 
 ## 角色与使用说明
 

@@ -3,7 +3,10 @@ const byId = id => document.getElementById(id);
 const modal = byId('pop');
 const search = byId('q');
 const full = byId('full');
-const canCopy = Boolean(window.ClipboardItem && navigator.clipboard?.write);
+const series = byId('series');
+const shortcuts = document.querySelectorAll('[data-series]');
+const draw = byId('draw');
+const canCopy = location.protocol !== 'file:' && Boolean(window.ClipboardItem && navigator.clipboard?.write);
 const scenes = ['不限', '工作', '学习', '日常', '吐槽', '打气', '关心'];
 const people = ['全部', ...new Set(stickers.map(o => o.name))];
 const avatars = [0, 3, 22, 50, 68, 85, 92, 99, 107];
@@ -15,9 +18,11 @@ for (const o of stickers) {
   o.code = String(o.id).padStart(3, '0');
   o.png = `png/${o.code}.png`;
   o.thumb = `thumb/${o.code}.webp`;
-  o.file = `${o.code}-${o.name}-${o.label}.png`;
+  o.cast = o.people || [o.name];
+  o.display = o.cast.join(' + ');
+  o.file = `${o.code}-${o.cast.join('+')}-${o.label}.png`;
   const related = Object.keys(synonyms).filter(k => synonyms[k].includes(o.id));
-  o.text = [o.file.slice(0, -4), alias[o.name], ...o.tags, ...related].join(' ').toLowerCase();
+  o.text = [o.file.slice(0, -4), ...o.cast.map(name => alias[name]), o.style, o.id > 108 ? '新增' : '首批', ...o.tags, ...related].join(' ').toLowerCase();
 }
 
 function filters(group, choices) {
@@ -46,25 +51,29 @@ function show() {
     });
   }
   const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const set = series.value;
+  shortcuts.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.series === set)));
   visible = stickers.filter(o =>
-    (!selected.cast || o.name === people[selected.cast]) &&
+    (!set || (set === 'new' && o.id > 108) || (set === 'old' && o.id <= 108) || set === o.style) &&
+    (!selected.cast || o.cast.includes(people[selected.cast])) &&
     (!selected.scene || o.tags.includes(scenes[selected.scene])) &&
     terms.every(q => o.text.includes(q))
   );
   if (!selected.cast && !selected.scene && !terms.length) {
     visible.sort((a,b) => (rank.get(a.id) ?? 1000) - (rank.get(b.id) ?? 1000));
   }
+  draw.disabled = !visible.length;
   byId('empty').hidden = visible.length > 0;
   byId('count').textContent = visible.length + ' 张';
   const cards = visible.map((o, i) => {
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML = `
-      <a class="view" href="${o.png}" aria-label="查看${o.name}，${o.label}">
+      <a class="view" href="${o.png}" aria-label="查看${o.display}，${o.label}">
         <img width="288" height="288" src="${o.thumb}" loading="${i < 6 ? 'eager' : 'lazy'}" alt="${o.label}">
       </a>
       <a class="quick" href="${o.png}" download="${o.file}" aria-label="下载${o.label}" title="下载 PNG">
-        <span>${o.code}</span>${o.name}<svg aria-hidden="true"><use href="#save-icon"/></svg>
+        <span>${o.code}</span>${o.people ? "双人" : o.name}<svg aria-hidden="true"><use href="#save-icon"/></svg>
       </a>`;
     card.querySelector('.view').onclick = e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -79,7 +88,7 @@ function show() {
 function openImage(i) {
   current = (i + visible.length) % visible.length;
   const o = visible[current];
-  byId('title').textContent = o.code + '  ' + o.name + ' · ' + o.label;
+  byId('title').textContent = o.code + '  ' + o.display + ' · ' + o.label;
   full.alt = o.label;
   full.src = o.png;
   full.style.visibility = 'hidden';
@@ -133,10 +142,33 @@ byId('theme').onclick = () => {
   byId('theme').setAttribute('aria-pressed', String(dark));
   document.querySelector('meta[name="theme-color"]').content = dark ? '#242237' : '#fcfbff';
 };
+let lastDraw;
+draw.onclick = () => {
+  const pool = visible.length > 1 ? visible.filter(o => o !== lastDraw) : visible;
+  lastDraw = pool[Math.floor(Math.random() * pool.length)];
+  openImage(visible.indexOf(lastDraw));
+};
+
+function changeSeries(value) {
+  series.value = value;
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    if (value) url.searchParams.set('set', value);
+    else url.searchParams.delete('set');
+    history.replaceState(null, '', url);
+  }
+  show();
+}
+series.onchange = () => changeSeries(series.value);
+shortcuts.forEach(button => {
+  button.onclick = () => changeSeries(series.value === button.dataset.series ? '' : button.dataset.series);
+});
+const initial = new URLSearchParams(location.search).get('set');
+if ([...series.options].some(o => o.value === initial)) series.value = initial;
 byId('reset').onclick = () => {
   selected.cast = selected.scene = 0;
   search.value = '';
-  show();
+  changeSeries('');
 };
 search.oninput = show;
 filters('cast', people);

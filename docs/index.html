@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfbff">
-  <title>AI 娘表情包 · 108 张免费下载</title>
-  <meta name="description" content="GPT、DeepSeek、Claude、Qwen 等 8 位 AI 娘的 108 张聊天表情。搜台词、按场景选图，一键下载透明 PNG 或离线整包。">
-  <meta property="og:title" content="AI 娘表情包 · 108 张免费下载">
-  <meta property="og:description" content="从稳稳接住到一键下班。8 位 AI 娘，工作、学习和日常聊天都用得上。">
-  <meta property="og:image" content="https://qizishi.github.io/ai-girl-stickers/preview.jpg">
+  <title>AI 娘表情包 · 256 张免费下载</title>
+  <meta name="description" content="GPT、DeepSeek、Claude、Gemini、Qwen、Grok 等 8 位 AI 娘的 256 张聊天表情。搜台词、按场景选图，一键下载透明 PNG 或离线整包。">
+  <meta property="og:title" content="AI 娘表情包 · 256 张免费下载">
+  <meta property="og:description" content="从已读乱回到互相甩锅。22 张双人表情，还有像素、水墨、漫画和团子。">
+  <meta property="og:image" content="https://qizishi.github.io/ai-girl-stickers/preview.jpg?v=256">
   <meta property="og:url" content="https://qizishi.github.io/ai-girl-stickers/">
   <link rel="icon" href="thumb/022.webp">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="stickers.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=256">
+  <script defer src="stickers.js?v=256"></script>
+  <script defer src="app.js?v=256"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,7 +23,7 @@
   <header>
     <div class="wrap">
       <div class="top">
-        <h1>AI 娘表情包</h1><span class="badge">108 张</span>
+        <h1>AI 娘表情包</h1><span class="badge">256 张</span>
         <label class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
           <input id="q" type="search" placeholder="搜台词、角色、编号或心情" aria-label="查找表情" autocomplete="off">
@@ -31,19 +31,38 @@
         <button id="theme" class="icon" title="切换深浅背景" aria-label="切换深浅背景" aria-pressed="false">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
         </button>
-        <a id="pack" class="action" href="ai-girl-stickers.zip" download="AI娘表情包108.zip" title="全部 108 张 PNG 和离线选图页">
-          <svg><use href="#save-icon"/></svg>下载整包<small>36.6 MB</small>
+        <a id="pack" class="action" href="ai-girl-stickers.zip?v=256" download="AI娘表情包256.zip" title="全部 256 张 PNG 和离线选图页">
+          <svg><use href="#save-icon"/></svg>下载整包<small>85.8 MB</small>
         </a>
       </div>
       <nav id="cast" aria-label="按角色选择"></nav>
       <div class="bar">
         <nav id="scene" aria-label="按场景选择"></nav>
-        <div class="meta"><a href="overview.jpg" target="_blank" rel="noopener">看总览</a><span id="count" aria-live="polite"></span></div>
+        <div class="meta"><a href="overview.jpg?v=256" target="_blank" rel="noopener">看总览</a><span id="count" aria-live="polite"></span></div>
       </div>
     </div>
   </header>
   <main class="wrap">
     <noscript>开启 JavaScript 可以搜索和筛选。上方可直接下载整包或查看总览。</noscript>
+    <div class="tools">
+      <select id="series" aria-label="按系列筛选">
+        <option value="">全部系列</option>
+        <option value="new">新增 148 张</option>
+        <option value="双人">双人接梗</option>
+        <option>小剧场</option>
+        <option>像素</option>
+        <option>漫画</option>
+        <option>团子</option>
+        <option>水墨</option>
+        <option>涂鸦</option>
+        <option value="old">首批 108 张</option>
+      </select>
+      <button data-series="new" aria-pressed="false">只看新增</button>
+      <button data-series="双人" aria-pressed="false">双人</button>
+      <button id="draw" aria-label="随机抽一张" title="从当前结果里随机抽一张">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-12 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1m8 0h.1m-4 4h.1m-4 4h.1m8 0h.1" stroke-width="2.8"/></g></svg>抽一张
+      </button>
+    </div>
     <div id="cards"></div>
     <div id="empty" hidden>没有找到匹配的表情。<br><button class="action" id="reset">清空筛选</button></div>
   </main>

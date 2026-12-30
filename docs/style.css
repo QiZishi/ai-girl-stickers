@@ -52,6 +52,26 @@ input::placeholder { color:var(--weak) }
 .meta { color:var(--weak); font-size:14px; gap:18px; white-space:nowrap }
 #count { font-weight:700; color:var(--ink) }
 main { min-height:54vh; padding:17px 0 45px }
+.tools { display:flex; align-items:center; gap:8px; margin-bottom:12px }
+.tools button,#series {
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  font-family:inherit; font-size:14px; font-weight:600; color:var(--ink); background:var(--plate);
+  border:1px solid var(--edge); border-radius:12px; min-height:40px; padding:0 14px; cursor:pointer
+}
+.tools [aria-pressed=true] { background:var(--purple); color:white; border-color:var(--purple) }
+#series { padding:0 8px }
+#draw { margin-left:auto; background:var(--yellow); color:#312050; border-color:transparent }
+.tools button:enabled:hover,#series:hover { border-color:var(--ring) }
+@media(max-width:525px) {
+  .tools { gap:5px; margin-bottom:6px }
+  .tools button,#series { font-size:12px; min-height:36px; padding:0 9px; gap:4px }
+  #series { padding:0 3px }
+  #draw svg { width:16px }
+}
+@media(max-width:365px) {
+  .tools button { padding:0 6px }
+  #draw svg { display:none }
+}
 #cards { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:15px }
 .card { min-width:0; padding:6px; border-radius:18px }
 .view { width:100%; display:block; border-radius:15px }
