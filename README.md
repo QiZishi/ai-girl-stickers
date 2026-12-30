@@ -1,6 +1,6 @@
 # AI 娘表情包 · 1024 张
 
-[选表情](https://qizishi.github.io/ai-girl-stickers/) · [从空白画布开始做](https://qizishi.github.io/ai-girl-stickers/?edit=blank) · [下载整包和分包](https://github.com/QiZishi/ai-girl-stickers/releases/tag/v1024)
+[Cloudflare 入口](https://ai-girl-stickers.pages.dev/) · [GitHub Pages 入口](https://qizishi.github.io/ai-girl-stickers/) · [从空白画布开始做](https://qizishi.github.io/ai-girl-stickers/?edit=blank) · [下载整包和分包](https://github.com/QiZishi/ai-girl-stickers/releases/tag/v1024)
 
 图库有 546 张单人表情、274 张双人表情、204 张三人表情，都是 512 × 512 透明 PNG。多人图可以从每位出场角色的分类里找到，整包里只收一份。
 
@@ -29,3 +29,9 @@
 ## 使用说明
 
 参照[档案馆说明](https://fisharchive.cc/about#license)，本套非官方同人表情采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。可免费下载用于非商业交流。转发或改编请保留署名、出处与协议链接，改编时注明修改并按相同协议分享。各角色及第三方素材的权利归各自权利人所有。
+
+## 同步发布
+
+两个网站共用 `main` 分支下的 `docs/`。推送网站改动后，GitHub Pages 发布原目录，GitHub Actions 的 [Publish Cloudflare Pages](https://github.com/QiZishi/ai-girl-stickers/actions/workflows/cloudflare.yml) 同步到现有的 Cloudflare Pages 生产分支。可在 Actions 中选择 `main` 手动重新部署。
+
+首次启用需要在仓库的 Actions Secrets 中设置 `CLOUDFLARE_ACCOUNT_ID` 和 `CLOUDFLARE_API_TOKEN`，令牌只需目标账号的 Pages 编辑权限。Cloudflare 版本使用自己的分享预览地址，跳过 GitHub 专用的 `.nojekyll` 和超出单文件限制的旧版压缩包。两个站点的整包下载都指向 GitHub Releases。
